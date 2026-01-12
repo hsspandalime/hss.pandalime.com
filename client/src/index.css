@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-ios-bg text-ios-dark antialiased font-sans;
+  /* Smooth scrolling for the whole page */
+  scroll-behavior: smooth; 
+}
+
+/* Custom Glassmorphism Class */
+.glass {
+  @apply bg-ios-card backdrop-blur-md border border-white/40 shadow-sm;
+}
+
+/* Hide scrollbar but allow scroll (optional clean look) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

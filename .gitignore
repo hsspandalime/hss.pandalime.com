@@ -1,0 +1,14 @@
+# Dependency directories
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (Never upload secrets!)
+.env
+client/.env
+server/.env
+
+# Build outputs
+dist/
+build/
+.DS_Store

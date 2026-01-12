@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- USER SYSTEM ---
+model User {
+  id        String   @id @default(uuid())
+  phone     String   @unique
+  name      String?
+  role      String   @default("STUDENT") // "STUDENT" or "ADMIN"
+  isPremium Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  // Relations
+  progress  UserProgress[]
+}
+
+model Otp {
+  id        Int      @id @default(autoincrement())
+  phone     String   @unique
+  code      String
+  expiresAt DateTime
+}
+
+// --- CONTENT SYSTEM ---
+model Subject {
+  id          String    @id @default(uuid())
+  title       String    // e.g., "Physics"
+  description String?
+  icon        String?   // Store icon name (e.g., "Atom")
+  gradient    String?   // CSS class for color
+  chapters    Chapter[]
+}
+
+model Chapter {
+  id          String   @id @default(uuid())
+  title       String
+  videoUrl    String?  // YouTube/Drive Link
+  notesUrl    String?  // PDF Link
+  slidesUrl   String?  // <--- NEW: Slides Link
+  isFree      Boolean  @default(false) 
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id])
+  
+  // Relations
+  progress    UserProgress[]
+  createdAt   DateTime @default(now())
+}
+
+// --- TRACKING SYSTEM ---
+model UserProgress {
+  id        String   @id @default(uuid())
+  userId    String
+  chapterId String
+  isCompleted Boolean @default(false)
+  
+  user      User    @relation(fields: [userId], references: [id])
+  chapter   Chapter @relation(fields: [chapterId], references: [id])
+
+  @@unique([userId, chapterId])
+}
